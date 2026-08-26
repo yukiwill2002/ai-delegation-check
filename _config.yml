@@ -1,0 +1,12 @@
+title: 7日間AI導入診断
+description: AIに任せる業務と7日間の試行計画を整理する無料診断
+url: https://horizon-ai-lab.github.io
+baseurl: /ai-delegation-check
+lang: ja
+markdown: kramdown
+kramdown:
+  input: GFM
+exclude:
+  - README.md
+  - "*.test.js"
+  - _templates

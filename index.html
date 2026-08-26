@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AIに任せる1業務と7日間の試行計画を、ブラウザ内だけで整理する無料診断です。">
+    <title>7日間AI導入診断</title>
+    <link rel="stylesheet" href="./styles.css">
+    <script type="module" src="./app.js"></script>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="wrap hero__inner">
+        <p class="eyebrow">AI DELEGATION CHECK</p>
+        <h1>AIに任せる仕事を<br>ひとつだけ決める</h1>
+        <p class="lead">かかる時間や失敗時の影響から、「人間専用」「7日実験」「今は手作業」を整理します。</p>
+        <ul class="trust-list" aria-label="この診断の特徴">
+          <li>約3分</li>
+          <li>登録不要</li>
+          <li>入力は外部送信しません</li>
+        </ul>
+      </div>
+    </header>
+
+    <main>
+      <section class="diagnosis wrap" aria-labelledby="diagnosis-title">
+        <div class="section-heading">
+          <p class="step-label">STEP 1</p>
+          <h2 id="diagnosis-title">4つの質問に答える</h2>
+          <p>診断したい業務を1つ思い浮かべてください。業務名や内容の入力は不要です。</p>
+        </div>
+
+        <form id="diagnosis-form" class="question-list">
+          <fieldset class="question-card">
+            <legend><span>01</span>その作業の頻度は？</legend>
+            <div class="choices">
+              <label><input type="radio" name="frequency" value="daily" required><span>毎日・週に数回</span></label>
+              <label><input type="radio" name="frequency" value="weekly"><span>週に1回</span></label>
+              <label><input type="radio" name="frequency" value="monthly"><span>月に1回以下</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="question-card">
+            <legend><span>02</span>1回にかかる時間は？</legend>
+            <div class="choices choices--four">
+              <label><input type="radio" name="minutes" value="under10" required><span>10分未満</span></label>
+              <label><input type="radio" name="minutes" value="10to30"><span>10〜30分</span></label>
+              <label><input type="radio" name="minutes" value="30to60"><span>30〜60分</span></label>
+              <label><input type="radio" name="minutes" value="over60"><span>60分以上</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="question-card">
+            <legend><span>03</span>失敗したとき、元に戻せる？</legend>
+            <div class="choices">
+              <label><input type="radio" name="reversibility" value="easy" required><span>簡単に戻せる</span></label>
+              <label><input type="radio" name="reversibility" value="careful"><span>手間はかかるが戻せる</span></label>
+              <label><input type="radio" name="reversibility" value="impossible"><span>戻せない・影響が大きい</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="question-card">
+            <legend><span>04</span>扱う情報の機密性は？</legend>
+            <div class="choices">
+              <label><input type="radio" name="confidentiality" value="low" required><span>公開情報のみ</span></label>
+              <label><input type="radio" name="confidentiality" value="medium"><span>社内情報を含む</span></label>
+              <label><input type="radio" name="confidentiality" value="high"><span>個人・顧客・高機密情報を含む</span></label>
+            </div>
+          </fieldset>
+
+          <button class="primary-button" type="submit">7日間の進め方を見る <span aria-hidden="true">→</span></button>
+          <p class="privacy-note">入力と診断はこのブラウザ内で完結し、保存・送信されません。</p>
+        </form>
+
+        <section id="result" class="result" aria-live="polite" aria-atomic="true" tabindex="-1" hidden></section>
+      </section>
+
+      <section class="library" aria-labelledby="library-title">
+        <div class="wrap">
+          <div class="section-heading section-heading--light">
+            <p class="step-label">LEARN</p>
+            <h2 id="library-title">診断の次に読む</h2>
+            <p>既存のnote・Zenn向け記事を、AI導入の判断順に整理しました。</p>
+          </div>
+          <div class="article-grid">
+            <article>
+              <p class="article-number">01</p>
+              <h3>任せる判断</h3>
+              <p>「全部任せる」ではなく、委任・確認・並走・人間専用に分けて考えます。</p>
+              <a href="https://note.com/horizon_it00/n/n660e4248ea48" target="_blank" rel="noopener noreferrer">失敗から学んだ境界線を読む <span aria-hidden="true">↗</span></a>
+            </article>
+            <article>
+              <p class="article-number">02</p>
+              <h3>実務への落とし込み</h3>
+              <p>AIエージェントに向く業務を、導入パターンと実践例から整理します。</p>
+              <a href="https://note.com/horizon_it00/n/n9f97ddb41d5f" target="_blank" rel="noopener noreferrer">業務自動化の導入パターンを読む <span aria-hidden="true">↗</span></a>
+            </article>
+            <article>
+              <p class="article-number">03</p>
+              <h3>失敗と停止条件</h3>
+              <p>「うまくいくまで試す」のではなく、失敗の兆候と止める基準を先に決めます。</p>
+              <a href="https://note.com/horizon_it00/n/ncbd77e6e8491" target="_blank" rel="noopener noreferrer">Hooksで本番DB操作を止めた話を読む <span aria-hidden="true">↗</span></a>
+            </article>
+          </div>
+          <p class="article-index-link"><a href="./articles/">サイト内の公開記事を見る →</a></p>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer__inner">
+        <p>7日間AI導入診断</p>
+        <p>無料の判断材料としてご利用ください。診断結果は専門的な法務・セキュリティ判断を代替しません。</p>
+      </div>
+    </footer>
+  </body>
+</html>

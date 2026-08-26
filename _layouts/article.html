@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'ja' }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="{{ page.description | default: site.description | escape }}">
+    <title>{{ page.title | escape }} | {{ site.title | escape }}</title>
+    <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
+  </head>
+  <body class="article-page">
+    <header class="article-header">
+      <nav class="wrap article-nav" aria-label="サイト内ナビゲーション">
+        <a href="{{ '/' | relative_url }}">診断へ</a>
+        <a href="{{ '/articles/' | relative_url }}">記事一覧</a>
+      </nav>
+    </header>
+    <main class="wrap article-shell">
+      <article class="article-body">
+        <p class="step-label">ARTICLE</p>
+        <h1>{{ page.title }}</h1>
+        {% if page.date %}<p class="article-date">{{ page.date | date: "%Y年%-m月%-d日" }}</p>{% endif %}
+        {{ content }}
+      </article>
+    </main>
+  </body>
+</html>

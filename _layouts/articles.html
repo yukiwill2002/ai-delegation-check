@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="{{ site.lang | default: 'ja' }}">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="公開記事の一覧です。">
+    <title>記事一覧 | {{ site.title | escape }}</title>
+    <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}">
+  </head>
+  <body class="article-page">
+    <header class="article-header">
+      <nav class="wrap article-nav"><a href="{{ '/' | relative_url }}">← 診断へ戻る</a></nav>
+    </header>
+    <main class="wrap article-shell">
+      <section class="article-body" aria-labelledby="articles-title">
+        <p class="step-label">ARTICLES</p>
+        <h1 id="articles-title">公開記事</h1>
+        <div class="article-list">
+          {% assign public_articles = site.pages | where_exp: "item", "item.path contains 'articles/'" | where_exp: "item", "item.name != 'index.md'" | sort: "date" | reverse %}
+          {% for item in public_articles %}
+            <article>
+              <p class="article-date">{{ item.date | date: "%Y年%-m月%-d日" }}</p>
+              <h2><a href="{{ item.url | relative_url }}">{{ item.title }}</a></h2>
+              {% if item.description %}<p>{{ item.description }}</p>{% endif %}
+            </article>
+          {% else %}
+            <p>公開記事は準備中です。</p>
+          {% endfor %}
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
